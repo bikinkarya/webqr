@@ -70,7 +70,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid lg:grid-cols-12 gap-8 items-center">
                 
-                <!-- Teks Hero (Diselaraskan Sejajar & Memanjang) -->
+                <!-- Teks Hero (gambar slide otomatis) -->
                 <div class="lg:col-span-8">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-6">
                         <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
@@ -94,20 +94,37 @@
                     </div>
                 </div>
 
-                <!-- Hero Mockup Display (Barcode Dihapus) -->
-                <div class="lg:col-span-4 w-full flex justify-center lg:justify-end">
-                    <div class="glass-card rounded-3xl p-6 border border-slate-800 glow-box relative overflow-hidden w-full max-w-sm text-center">
-                        <div class="relative bg-slate-900/90 rounded-2xl p-8 border border-slate-800 text-center flex flex-col items-center justify-center min-h-[260px]">
-                            <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-3xl mb-4">
-                                <i class="fa-solid fa-qrcode"></i>
-                            </div>
-                            <span class="inline-block px-3 py-1 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-full text-xs font-mono font-medium mb-2">
-                                <i class="fa-solid fa-layer-group mr-1"></i> Standee Akrilik Bening Meja
-                            </span>
-                            <p class="text-xs text-slate-400 mt-2">Terhubung langsung dengan Panel Kontrol Cloud SmartQR</p>
-                        </div>
-                    </div>
+              <!-- Hero Display: Image Slider Otomatis (Klik untuk menuju ke section galeri) -->
+<div class="lg:col-span-4 w-full flex justify-center lg:justify-end">
+    <a href="#untuk-siapa" id="heroSliderLink" class="block w-full max-w-sm group cursor-pointer" title="Klik untuk lihat galeri lengkap">
+        <div class="glass-card rounded-3xl p-4 border border-slate-800 glow-box relative overflow-hidden text-center">
+            
+            <!-- Container Slider -->
+            <div class="relative w-full h-[320px] rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center">
+                <!-- Image Tag untuk Slider Otomatis -->
+                <img id="heroSlideImage" src="images/fashion-1.jpg" alt="Galeri SmartQR" class="w-full h-full object-cover transition-opacity duration-700 ease-in-out group-hover:scale-105">
+                
+                <!-- Overlay Indicator & Badge -->
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent flex flex-col justify-end p-4 text-left">
+                    <span class="inline-block w-fit px-2.5 py-1 bg-indigo-600/80 backdrop-blur-md text-white rounded-full text-[10px] font-semibold uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-images mr-1"></i> Galeri Penggunaan
+                    </span>
+                    <p id="heroSlideCaption" class="text-xs font-bold text-white line-clamp-1">Kaos & Streetwear</p>
+                    <p class="text-[10px] text-indigo-300 mt-0.5 flex items-center gap-1">
+                        <span>Klik untuk lihat detail di galeri</span>
+                        <i class="fa-solid fa-arrow-down text-[8px] animate-bounce"></i>
+                    </p>
                 </div>
+            </div>
+
+            <!-- Indicator Dots Slider -->
+            <div id="sliderDots" class="flex justify-center items-center gap-1.5 mt-3">
+                <!-- Dots akan di-generate otomatis via JS -->
+            </div>
+
+        </div>
+    </a>
+</div>
 
             </div>
         </div>
