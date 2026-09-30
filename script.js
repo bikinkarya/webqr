@@ -3,30 +3,28 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================================================================
     // 📸 KONTROL GALERI FOTO & SLIDER HERO (EDIT PATH GAMBAR ANDA DI SINI)
     // =========================================================================
-    // Petunjuk: Simpan foto Anda di dalam folder "images/" dan ganti nama filenya di bawah ini.
-    
     const galleryData = {
         fashion: [
             { 
-                image: "images/fashion-1.jpg", // <-- EDIT GAMBAR FASHION 1
+                image: "images/fashion-1.jpg", 
                 title: "Kaos & Streetwear", 
                 desc: "Cetak SmartQR pada label/sablon kaos untuk link katalog eksklusif.", 
                 icon: "fa-shirt" 
             },
             { 
-                image: "images/fashion-2.jpg", // <-- EDIT GAMBAR FASHION 2
+                image: "images/fashion-2.jpg", 
                 title: "Jaket & Outerwear", 
                 desc: "QR Dinamis pada hangtag jaket yang bisa dihubungkan ke promo musiman.", 
                 icon: "fa-vest" 
             },
             { 
-                image: "images/fashion-3.jpg", // <-- EDIT GAMBAR FASHION 3
+                image: "images/fashion-3.jpg", 
                 title: "Topi & Aksesoris", 
                 desc: "Sematkan QR pada aksesoris fashion untuk direct link media sosial.", 
                 icon: "fa-hat-cowboy" 
             },
             { 
-                image: "images/fashion-4.jpg", // <-- EDIT GAMBAR FASHION 4
+                image: "images/fashion-4.jpg", 
                 title: "Tote Bag Custom", 
                 desc: "Cetak QR pada tas kain untuk portofolio brand atau merchandise.", 
                 icon: "fa-bag-shopping" 
@@ -34,25 +32,25 @@ document.addEventListener("DOMContentLoaded", () => {
         ],
         souvenir: [
             { 
-                image: "images/souvenir-1.jpg", // <-- EDIT GAMBAR SOUVENIR 1
+                image: "images/souvenir-1.jpg", 
                 title: "Gantungan Kunci Akrilik", 
                 desc: "Souvenir akrilik timbul dengan QR yang langsung menuju chat WA.", 
                 icon: "fa-key" 
             },
             { 
-                image: "images/souvenir-2.jpg", // <-- EDIT GAMBAR SOUVENIR 2
+                image: "images/souvenir-2.jpg", 
                 title: "Mug & Tumbler", 
                 desc: "Merchandise kantor dengan QR Code dinamis berisi profil perusahaan.", 
                 icon: "fa-glass-water" 
             },
             { 
-                image: "images/souvenir-3.jpg", // <-- EDIT GAMBAR SOUVENIR 3
+                image: "images/souvenir-3.jpg", 
                 title: "Plakat & Throphy", 
                 desc: "Plakat acara dengan QR menuju galeri dokumentasi foto/video.", 
                 icon: "fa-award" 
             },
             { 
-                image: "images/souvenir-4.jpg", // <-- EDIT GAMBAR SOUVENIR 4
+                image: "images/souvenir-4.jpg", 
                 title: "Stiker & Decal", 
                 desc: "Stiker custom anti air dengan QR dinamis yang mudah ditempel.", 
                 icon: "fa-note-sticky" 
@@ -60,25 +58,25 @@ document.addEventListener("DOMContentLoaded", () => {
         ],
         bisnis: [
             { 
-                image: "images/bisnis-1.jpg", // <-- EDIT GAMBAR BISNIS 1
+                image: "images/bisnis-1.jpg", 
                 title: "Meja Resto & Cafe", 
                 desc: "Standee meja akrilik untuk daftar menu digital tanpa ubah fisik.", 
                 icon: "fa-utensils" 
             },
             { 
-                image: "images/bisnis-2.jpg", // <-- EDIT GAMBAR BISNIS 2
+                image: "images/bisnis-2.jpg", 
                 title: "Brosur & Banner", 
                 desc: "Alat promosi cetak yang selalu terhubung ke halaman promo terbaru.", 
                 icon: "fa-scroll" 
             },
             { 
-                image: "images/bisnis-3.jpg", // <-- EDIT GAMBAR BISNIS 3
+                image: "images/bisnis-3.jpg", 
                 title: "Kartu Nama Digital", 
                 desc: "Kartu nama eksklusif yang menyimpan kontak langsung ke smartphone.", 
                 icon: "fa-address-card" 
             },
             { 
-                image: "images/bisnis-4.jpg", // <-- EDIT GAMBAR BISNIS 4
+                image: "images/bisnis-4.jpg", 
                 title: "Kemasan Produk", 
                 desc: "Packaging makanan/barang dengan QR panduan atau autentikasi produk.", 
                 icon: "fa-box" 
@@ -90,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const fallbackImage = "https://images.unsplash.com/photo-1595079672139-cee4c06caf0a?w=500&auto=format&fit=crop&q=60";
 
     // =========================================================================
-    // 🎠 SLIDER OTOMATIS HERO SECTION (MENGAMBIL SEMUA FOTO DARI GALERI)
+    // 🎠 SLIDER OTOMATIS HERO SECTION
     // =========================================================================
     const allGalleryImages = [
         ...galleryData.fashion,
@@ -103,7 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const heroSlideCaption = document.getElementById("heroSlideCaption");
     const sliderDots = document.getElementById("sliderDots");
 
-    // Generate Dots Indicator
     if (sliderDots && allGalleryImages.length > 0) {
         sliderDots.innerHTML = allGalleryImages.map((_, idx) => `
             <span class="dot-item w-2 h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'bg-indigo-500 w-5' : 'bg-slate-700'}"></span>
@@ -114,8 +111,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!heroSlideImage) return;
 
         const currentData = allGalleryImages[currentSlideIndex];
-        
-        // Efek Fade Out & Fade In
         heroSlideImage.style.opacity = '0.3';
         
         setTimeout(() => {
@@ -124,7 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (heroSlideCaption) heroSlideCaption.textContent = currentData.title;
             heroSlideImage.style.opacity = '1';
 
-            // Update Active Dot
             const dots = sliderDots ? sliderDots.querySelectorAll(".dot-item") : [];
             dots.forEach((dot, idx) => {
                 if (idx === currentSlideIndex) {
@@ -138,14 +132,13 @@ document.addEventListener("DOMContentLoaded", () => {
         currentSlideIndex = (currentSlideIndex + 1) % allGalleryImages.length;
     }
 
-    // Jalankan Slider Setiap 3.5 Detik
     if (heroSlideImage) {
         updateHeroSlider();
         setInterval(updateHeroSlider, 3500);
     }
 
     // =========================================================================
-    // 🖼️ RENDER TAB GALERI SEGMENTASI PENGGUNAAN
+    // 🖼️ RENDER TAB GALERI SEGMENTASI PENGGUNAAN (DIUBAH DENGAN ONCLICK MODAL)
     // =========================================================================
     window.switchTab = function(category) {
         document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -160,20 +153,31 @@ document.addEventListener("DOMContentLoaded", () => {
         const container = document.getElementById("galleryContainer");
         if (container && galleryData[category]) {
             container.innerHTML = galleryData[category].map(item => `
-                <div class="glass-card rounded-2xl border border-slate-800/80 overflow-hidden hover:border-indigo-500/40 transition flex flex-col group">
+                <div onclick="openModal('${item.image}', '${item.title}', '${item.desc}')" 
+                     class="glass-card rounded-2xl border border-slate-800/80 overflow-hidden hover:border-indigo-500/80 transition flex flex-col group cursor-pointer hover:shadow-xl hover:shadow-indigo-500/10" 
+                     title="Klik untuk memperbesar gambar">
+                    
                     <!-- Area Foto Galeri -->
                     <div class="relative w-full h-48 bg-slate-950 overflow-hidden">
                         <img src="${item.image}" 
                              onerror="this.src='${fallbackImage}'" 
                              alt="${item.title}" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                         <div class="absolute top-3 left-3 w-9 h-9 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-800 text-indigo-400 flex items-center justify-center text-sm">
                             <i class="fa-solid ${item.icon}"></i>
                         </div>
+                        
+                        <!-- [BARU] Overlay Badge "Klik untuk memperbesar" -->
+                        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="px-3 py-1.5 rounded-full bg-indigo-600/90 text-white text-xs font-semibold backdrop-blur-sm shadow-lg flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Lihat Utuh
+                            </span>
+                        </div>
                     </div>
+                    
                     <!-- Deskripsi Teks -->
                     <div class="p-5 flex flex-col flex-grow">
-                        <h3 class="text-base font-bold text-white mb-2">${item.title}</h3>
+                        <h3 class="text-base font-bold text-white mb-2 group-hover:text-indigo-400 transition">${item.title}</h3>
                         <p class="text-slate-400 text-xs leading-relaxed flex-grow">${item.desc}</p>
                     </div>
                 </div>
@@ -183,6 +187,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Load Default Tab
     switchTab('fashion');
+
+    // =========================================================================
+    // 🔍 [BARU] FUNGSI POP-UP MODAL GAMBAR UTUH (LIGHTBOX)
+    // =========================================================================
+    const imageModal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    // Fungsi Membuka Modal
+    window.openModal = function(imgSrc, title, desc) {
+        if (!imageModal || !modalImage) return;
+
+        modalImage.src = imgSrc;
+        modalImage.onerror = () => { modalImage.src = fallbackImage; };
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalDesc) modalDesc.textContent = desc;
+
+        imageModal.classList.remove("hidden");
+        document.body.style.overflow = "hidden"; // Mencegah scroll latar belakang
+    };
+
+    // Fungsi Menutup Modal
+    function closeModal() {
+        if (!imageModal) return;
+        imageModal.classList.add("hidden");
+        document.body.style.overflow = "auto"; // Mengembalikan scroll
+    }
+
+    if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
+    
+    // Tutup jika area gelap di luar gambar diklik
+    if (imageModal) {
+        imageModal.addEventListener("click", (e) => {
+            if (e.target === imageModal) closeModal();
+        });
+    }
+
+    // Tutup modal jika menekan tombol Escape di keyboard
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+    });
 
     // =========================================================================
     // 📱 MOBILE MENU TOGGLE
@@ -208,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================================================================
     const timerElem = document.getElementById("demoTimer");
     if (timerElem) {
-        let duration = 300; // 5 menit
+        let duration = 300; 
         setInterval(() => {
             let minutes = Math.floor(duration / 60);
             let seconds = duration % 60;
