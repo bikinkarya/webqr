@@ -27,8 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             { 
                 image: "images/fashion-4.jpg", // <-- EDIT GAMBAR FASHION 4
-                title: "Tumbler Custom", 
-                desc: "Cetak QR pada tumbler untuk portofolio brand atau merchandise.", 
+                title: "Baju Couple & Komunitas", 
+                desc: "Cetak QR pada Baju untuk mengenalkan dan menautkan Akun.", 
                 icon: "fa-bag-shopping" 
             }
         ],
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             { 
                 image: "images/souvenir-2.jpg", // <-- EDIT GAMBAR SOUVENIR 2
-                title: "Mug & Tumbler", 
+                title: "Tumbler", 
                 desc: "Merchandise kantor dengan QR Code dinamis berisi profil perusahaan.", 
                 icon: "fa-glass-water" 
             },
@@ -53,8 +53,8 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             { 
                 image: "images/souvenir-4.jpg", // <-- EDIT GAMBAR SOUVENIR 4
-                title: "Stiker & Decal", 
-                desc: "Stiker custom anti air dengan QR dinamis yang mudah ditempel.", 
+                title: "Mug", 
+                desc: "Mug custom dengan QR dinamis berisi ucapan ulang tahun.", 
                 icon: "fa-note-sticky" 
             }
         ],
@@ -73,8 +73,8 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             { 
                 image: "images/bisnis-3.jpg", // <-- EDIT GAMBAR BISNIS 3
-                title: "Kartu Nama Digital", 
-                desc: "Kartu nama eksklusif yang menyimpan kontak langsung ke smartphone.", 
+                title: "Baligo Digital", 
+                desc: "Membuat tampilan atau menautkan ke akun youtube untuk edukasi/awareness.", 
                 icon: "fa-address-card" 
             },
             { 
