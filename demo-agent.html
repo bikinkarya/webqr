@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Simulasi AI Agent Smart QR</title>
+<meta name="description" content="Simulasi cara kerja AI Agent Smart QR: bikin campaign QR dinamis, pantau scan, koreksi tujuan QR, reposting promosi, dan notifikasi pesanan dari scan. Semua data contoh." />
+<style>
+  :root{
+    --navy:#173F5F; --navy2:#102f47; --coral:#FF6B4A; --coral2:#e65335;
+    --yellow:#FFB627; --cream:#FFF3E2; --bg:#fdf8f0; --card:#ffffff;
+    --ink:#1d2b38; --muted:#5c6b78; --line:#eadfce; --green:#1f9d63;
+    --radius:16px; --shadow:0 6px 24px rgba(23,63,95,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 56px}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:40px 16px 34px;text-align:center}
+  .badge{display:inline-block;background:var(--yellow);color:#5a3c00;font-weight:700;font-size:.78rem;letter-spacing:.08em;padding:5px 14px;border-radius:999px;text-transform:uppercase}
+  header h1{margin:14px 0 8px;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15}
+  header h1 .accent{color:var(--yellow)}
+  header p{margin:0 auto;max-width:560px;color:#d8e6f2;font-size:1.02rem}
+  .steps-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+  .steps-nav a{color:#fff;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-size:.88rem}
+  section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin-top:22px}
+  .kicker{color:var(--coral2);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+  section h2{margin:4px 0 6px;font-size:1.35rem;color:var(--navy)}
+  section .lead{margin:0 0 16px;color:var(--muted)}
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .cat{border:2px solid var(--line);background:var(--cream);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;font:inherit;color:var(--ink)}
+  .cat .ico{font-size:1.6rem;display:block;margin-bottom:4px}
+  .cat b{display:block;font-size:.98rem}
+  .cat span{font-size:.8rem;color:var(--muted)}
+  .cat.active{border-color:var(--coral);background:#fff;box-shadow:0 4px 14px rgba(255,107,74,.18)}
+  .btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:12px 26px;font-size:1rem;text-decoration:none;text-align:center}
+  .btn-coral{background:var(--coral);color:#fff}
+  .btn-coral:hover{background:var(--coral2)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .agent-box{background:var(--cream);border:1px dashed #e3cfa8;border-radius:12px;padding:16px;margin-top:16px;display:none}
+  .agent-box.show{display:block}
+  .agent-step{display:flex;gap:10px;align-items:flex-start;padding:7px 0;opacity:.35}
+  .agent-step .dot{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--muted)}
+  .agent-step.doing{opacity:1}
+  .agent-step.doing .dot{border-color:var(--yellow);color:#8a5d00;animation:pulse 1s infinite}
+  .agent-step.done{opacity:1}
+  .agent-step.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+  @keyframes pulse{50%{transform:scale(1.18)}}
+  .result{display:none;margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+  .result.show{display:block}
+  .qr-flex{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  .qr-card{text-align:center;flex:0 0 auto}
+  .qr-card canvas{border:1px solid var(--line);border-radius:10px;background:#fff}
+  .qr-card small{display:block;color:var(--muted);margin-top:6px;max-width:170px}
+  .qr-info{flex:1 1 240px;min-width:0}
+  .qr-info h3{margin:0 0 6px;color:var(--navy)}
+  .target-pill{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:4px 14px;font-size:.88rem;font-weight:600;margin:4px 0 10px}
+  .caption{background:var(--cream);border-radius:10px;padding:12px 14px;font-size:.95rem;white-space:pre-line}
+  .status-live{display:none;margin-top:14px;background:#e8f7ef;border:1px solid #bfe6d2;color:#146c43;border-radius:10px;padding:12px 14px;font-weight:600}
+  .status-live.show{display:block}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .stat{background:var(--cream);border-radius:12px;padding:14px 10px;text-align:center}
+  .stat b{display:block;font-size:1.35rem;color:var(--navy)}
+  .stat span{font-size:.78rem;color:var(--muted)}
+  .alert{display:none;background:#fff4e0;border:1px solid #f3d9a4;border-radius:12px;padding:16px;margin-top:6px}
+  .alert.show{display:block}
+  .alert h3{margin:0 0 6px;color:#8a5d00;font-size:1.02rem}
+  .alert p{margin:0 0 12px}
+  .note{font-size:.9rem;color:var(--muted);margin-top:12px}
+  .sched{list-style:none;margin:14px 0 0;padding:0}
+  .sched li{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .sched .when{flex:0 0 86px;font-weight:700;color:var(--navy);font-size:.9rem}
+  .sched .what{flex:1;min-width:0}
+  .sched .what small{display:block;color:var(--muted)}
+  .tag{flex:0 0 auto;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#eef2f6;color:var(--muted)}
+  .tag.posted{background:#e8f7ef;color:#146c43}
+  .wa-wrap{background:#e5ddd2;border-radius:12px;padding:16px;margin-top:16px}
+  .wa-empty{color:#6b5f4f;text-align:center;font-size:.92rem;padding:8px 0}
+  .wa-msg{background:#dcf8c6;border-radius:10px;padding:12px 14px;margin:0 0 10px auto;max-width:88%;box-shadow:0 1px 2px rgba(0,0,0,.12);white-space:pre-line;font-size:.95rem;animation:slidein .3s ease}
+  @keyframes slidein{from{opacity:0;transform:translateY(8px)}}
+  .omzet{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border-radius:12px;padding:14px 18px;margin-top:14px;flex-wrap:wrap;gap:6px}
+  .omzet b{font-size:1.3rem;color:var(--yellow)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .col{border-radius:12px;padding:16px}
+  .col.agent{background:var(--cream)}
+  .col.owner{background:#eef4fa}
+  .col h3{margin:0 0 10px;color:var(--navy);font-size:1.02rem}
+  .col ul{margin:0;padding-left:20px}
+  .col li{margin-bottom:7px}
+  .cta{text-align:center;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0}
+  .cta h2{color:#fff}
+  .cta p{color:#d8e6f2;max-width:520px;margin:0 auto 18px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:26px;padding:0 16px}
+  @media(max-width:640px){
+    .cats{gap:8px}
+    .cat span{display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr}
+    .sched .when{flex-basis:70px}
+    section{padding:20px 16px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">Simulasi &middot; Data Contoh</span>
+  <h1>Simulasi AI Agent <span class="accent">Smart QR</span></h1>
+  <p>Agent membantu mengelola QR dinamis usaha Anda — satu QR, isinya bisa diganti kapan pun tanpa cetak ulang. Coba sendiri alurnya di bawah ini.</p>
+  <nav class="steps-nav">
+    <a href="#campaign">1. Bikin Campaign QR</a>
+    <a href="#pantau">2. Pantau &amp; Koreksi</a>
+    <a href="#reposting">3. Reposting</a>
+    <a href="#closing">4. Notif Pesanan</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+<section id="campaign">
+  <div class="kicker">Langkah 1</div>
+  <h2>Agent Bikin Campaign QR</h2>
+  <p class="lead">Pilih jenis usaha Anda, lalu jalankan agent. Agent menyiapkan QR dinamis, mengarahkan tujuan scan, dan menulis caption promosi.</p>
+  <div class="cats" role="group" aria-label="Pilih kategori usaha">
+    <button type="button" class="cat active" data-cat="kuliner"><span class="ico">🍗</span><b>Kuliner</b><span>menu &amp; promo makanan</span></button>
+    <button type="button" class="cat" data-cat="custom"><span class="ico">👕</span><b>Custom</b><span>katalog &amp; order kaos</span></button>
+    <button type="button" class="cat" data-cat="periklanan"><span class="ico">📣</span><b>Periklanan</b><span>halaman promo jasa</span></button>
+  </div>
+  <div class="row">
+    <button type="button" class="btn btn-coral" id="btnRun">▶ Jalankan Agent</button>
+    <span class="note" style="margin:0">Semua data di halaman ini contoh, bukan data usaha asli.</span>
+  </div>
+  <div class="agent-box" id="agentBox" aria-live="polite">
+    <div class="agent-step" data-step="0"><span class="dot">1</span><div>Agent menyiapkan <b>QR dinamis</b> untuk usaha Anda…</div></div>
+    <div class="agent-step" data-step="1"><span class="dot">2</span><div id="stepTarget">Agent mengarahkan tujuan scan…</div></div>
+    <div class="agent-step" data-step="2"><span class="dot">3</span><div>Agent menulis <b>caption promosi</b>…</div></div>
+    <div class="agent-step" data-step="3"><span class="dot">4</span><div>Materi campaign <b>siap</b> — tinggal Anda yang memutuskan.</div></div>
+  </div>
+  <div class="result" id="campaignResult">
+    <div class="qr-flex">
+      <div class="qr-card">
+        <canvas id="qrCanvas" width="160" height="160" aria-label="Contoh gambar QR dekoratif"></canvas>
+        <small>Gambar QR contoh (dekoratif), bukan QR asli.</small>
+      </div>
+      <div class="qr-info">
+        <h3 id="resTitle">Campaign QR siap</h3>
+        <div>Saat di-scan, pelanggan diarahkan ke:</div>
+        <span class="target-pill" id="resTarget">—</span>
+        <div class="caption" id="resCaption">—</div>
+        <p class="note">QR ini dicetak sekali saja. Nanti tujuannya bisa diganti dari dashboard, tanpa cetak ulang.</p>
+        <div class="row">
+          <button type="button" class="btn btn-navy" id="btnActivate">✓ Oke, Aktifkan</button>
+        </div>
+        <div class="status-live" id="liveStatus">🟢 Campaign QR aktif! Pelanggan yang scan sekarang masuk ke tujuan di atas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pantau">
+  <div class="kicker">Langkah 2</div>
+  <h2>Agent Pantau &amp; Koreksi</h2>
+  <p class="lead">Agent memantau berapa kali QR Anda di-scan. Kalau scan menurun atau promo sudah lewat masa, agent mengusulkan ganti tujuan QR — QR fisiknya tetap sama.</p>
+  <div class="stats">
+    <div class="stat"><b id="stTotal">1.284</b><span>total scan</span></div>
+    <div class="stat"><b id="stToday">47</b><span>scan hari ini</span></div>
+    <div class="stat"><b id="stHour">19.00</b><span>jam paling ramai</span></div>
+    <div class="stat"><b id="stSource">Meja kasir</b><span>sumber scan terbanyak</span></div>
+  </div>
+  <p style="margin:0">Tujuan QR saat ini: <span class="target-pill" id="curTarget">Promo lama</span></p>
+  <div class="row" style="margin-top:14px">
+    <button type="button" class="btn btn-coral" id="btnSimDrop">Simulasikan Scan Menurun</button>
+  </div>
+  <div class="alert" id="alertBox" aria-live="polite">
+    <h3>⚠ Agent menemukan masalah</h3>
+    <p id="alertText">Scan turun 3 hari berturut-turut.</p>
+    <p><b>Usulan agent:</b> <span id="alertProposal">ganti tujuan QR ke promo baru.</span></p>
+    <div class="row">
+      <button type="button" class="btn btn-navy" id="btnApproveFix">✓ Setuju, Ganti Tujuan QR</button>
+      <button type="button" class="btn btn-ghost" id="btnRejectFix">Nanti Saja</button>
+    </div>
+  </div>
+  <div class="status-live" id="fixStatus"></div>
+</section>
+
+<section id="reposting">
+  <div class="kicker">Langkah 3</div>
+  <h2>Reposting Promosi</h2>
+  <p class="lead">Agent memposting ulang materi QR + promo ke media sosial secara terjadwal, supaya pelanggan ingat untuk scan.</p>
+  <div class="row">
+    <button type="button" class="btn btn-coral" id="btnRepost">▶ Jalankan Reposting Terjadwal</button>
+    <span class="note" style="margin:0" id="repostCount">0 dari 3 terposting</span>
+  </div>
+  <ul class="sched" id="schedList"></ul>
+</section>
+
+<section id="closing">
+  <div class="kicker">Langkah 4</div>
+  <h2>Notif Pesanan dari Scan</h2>
+  <p class="lead">Ada pelanggan scan QR lalu langsung pesan? Agent mengirim notifikasi ke WhatsApp owner, lengkap dengan nilai pesanannya.</p>
+  <div class="row">
+    <button type="button" class="btn btn-coral" id="btnClosing">📲 Simulasikan Pelanggan Scan &amp; Pesan</button>
+  </div>
+  <div class="wa-wrap" id="waWrap">
+    <div class="wa-empty" id="waEmpty">Notifikasi pesanan akan muncul di sini, seperti chat WhatsApp ke owner.</div>
+  </div>
+  <div class="omzet">
+    <span>Total omzet dari scan QR hari ini</span>
+    <b id="omzetTotal">Rp0</b>
+  </div>
+  <p class="note" id="orderCount">Belum ada pesanan dari QR pada simulasi ini.</p>
+</section>
+
+<section>
+  <div class="kicker">Ringkasan</div>
+  <h2>Agent yang Kerja, Owner yang Putuskan</h2>
+  <div class="cols">
+    <div class="col agent">
+      <h3>🤖 Yang agent kerjakan</h3>
+      <ul>
+        <li>Menyiapkan QR dinamis dan tujuan scan</li>
+        <li>Menulis caption dan materi promosi</li>
+        <li>Memantau scan dan mengusulkan perbaikan</li>
+        <li>Reposting promosi terjadwal</li>
+        <li>Mengirim notif tiap ada pesanan dari scan</li>
+      </ul>
+    </div>
+    <div class="col owner">
+      <h3>🧑 Yang tetap owner putuskan</h3>
+      <ul>
+        <li>Mengaktifkan campaign QR</li>
+        <li>Setuju atau menolak ganti tujuan QR</li>
+        <li>Promo dan harga yang ditawarkan</li>
+        <li>Keputusan akhir setiap perubahan</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Agent membantu pekerjaan berulang, bukan menggantikan keputusan owner. Tidak ada yang berubah tanpa persetujuan Anda.</p>
+</section>
+
+<section class="cta">
+  <h2>Mau Smart QR + AI Agent untuk Usaha Anda?</h2>
+  <p>Satu QR untuk semua promo, dipantau dan dibantu agent, keputusan tetap di tangan Anda. Ngobrol dulu saja, ceritakan kebutuhan usaha Anda.</p>
+  <a class="btn btn-coral" href="https://fastwork.id/user/dani.s/web-development-56795471" target="_blank" rel="noopener">Lihat Layanan di Fastwork</a>
+</section>
+
+<footer>Halaman ini simulasi untuk memperlihatkan cara kerja. Semua nama, angka, dan pesanan adalah data contoh.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = {
+    kuliner: {
+      label: "Kuliner",
+      target: "Menu + Promo Ayam Geprek",
+      targetStep: "Agent mengarahkan tujuan scan ke <b>menu dan promo</b> kuliner…",
+      caption: "Laper tapi mager antre? 🍗\nScan QR di meja, lihat menu, langsung pesan. Promo hari ini: ayam geprek + es teh, hemat buat berdua!",
+      oldTarget: "Promo Paket Hemat (sudah lewat)",
+      newTarget: "Promo Baru: Geprek Berdua",
+      proposal: "ganti tujuan QR dari promo lama ke \"Promo Baru: Geprek Berdua\". QR di meja dan kasir tidak perlu dicetak ulang.",
+      source: "Meja kasir",
+      hour: "19.00",
+      posts: [
+        ["Senin 10.00","Foto QR di meja + promo geprek berdua","Instagram"],
+        ["Rabu 16.00","Video singkat cara scan & pesan dari meja","TikTok"],
+        ["Jumat 11.00","Pengingat promo akhir pekan + QR","WhatsApp Status"]
+      ],
+      buyers: [
+        ["Rina","2x Ayam Geprek + Es Teh",58000],
+        ["Budi","Paket Catering 20 box",420000],
+        ["Sari","Ayam Geprek Level 3 + Nasi",29000],
+        ["Dimas","Paket Berdua + Kerupuk",64000]
+      ]
+    },
+    custom: {
+      label: "Custom",
+      target: "Katalog & Order Kaos Custom",
+      targetStep: "Agent mengarahkan tujuan scan ke <b>katalog dan form order kaos custom</b>…",
+      caption: "Punya desain sendiri? 👕\nScan QR ini, pilih warna dan ukuran, kirim desainmu. Kaos custom satuan bisa, buat komunitas juga bisa!",
+      oldTarget: "Katalog Desain Lama (sudah lewat)",
+      newTarget: "Katalog Baru + Order Kaos Custom",
+      proposal: "ganti tujuan QR dari katalog lama ke \"Katalog Baru + Order Kaos Custom\". QR di etalase dan kemasan tidak perlu dicetak ulang.",
+      source: "Etalase toko",
+      hour: "20.00",
+      posts: [
+        ["Selasa 10.00","Foto QR di etalase + contoh kaos jadi","Instagram"],
+        ["Kamis 16.00","Video proses sablon + cara order via QR","TikTok"],
+        ["Sabtu 11.00","Promo order komunitas + QR","WhatsApp Status"]
+      ],
+      buyers: [
+        ["Andi","Kaos Custom Satuan (desain sendiri)",85000],
+        ["Komunitas Lari Pagi","24x Kaos Komunitas",1440000],
+        ["Maya","2x Kaos Couple Custom",170000],
+        ["Rudi","Kaos Kelas 30 pcs",1350000]
+      ]
+    },
+    periklanan: {
+      label: "Periklanan",
+      target: "Halaman Promo Jasa Promosi",
+      targetStep: "Agent mengarahkan tujuan scan ke <b>halaman promo jasa promosi</b>…",
+      caption: "Usaha sepi pembeli? 📣\nScan QR ini untuk lihat contoh promosi yang sudah jalan dan cara mulainya. Konsultasi pertama gratis!",
+      oldTarget: "Promo Jasa Bulan Lalu (sudah lewat)",
+      newTarget: "Promo Baru: Konsultasi Gratis",
+      proposal: "ganti tujuan QR dari promo bulan lalu ke \"Promo Baru: Konsultasi Gratis\". QR di brosur dan banner tidak perlu dicetak ulang.",
+      source: "Brosur",
+      hour: "09.00",
+      posts: [
+        ["Senin 09.00","Foto QR di brosur + hasil promosi klien","Instagram"],
+        ["Rabu 15.00","Video tips promosi usaha kecil + QR","TikTok"],
+        ["Jumat 09.00","Pengingat konsultasi gratis + QR","WhatsApp Status"]
+      ],
+      buyers: [
+        ["Warung Bu Tini","Paket Promosi Media Sosial",350000],
+        ["Bengkel Jaya","Pembuatan Materi Iklan",500000],
+        ["Salon Cantik","Paket Promosi + Desain",450000],
+        ["Toko Berkah","Konsultasi + Campaign Awal",750000]
+      ]
+    }
+  };
+
+  var state = { cat:"kuliner", activated:false, fixed:false, reposted:0, orders:0, omzet:0, buyerIdx:0 };
+  function $(id){ return document.getElementById(id); }
+  function fmtRp(n){ return "Rp" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function fmtNum(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+  function drawQR(){
+    var c = $("qrCanvas"), ctx = c.getContext("2d");
+    var n = 25, cell = c.width / n, seed = 42;
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,c.width,c.height);
+    ctx.fillStyle = "#173F5F";
+    for (var y=0;y<n;y++) for (var x=0;x<n;x++){
+      var corner = (x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);
+      if (!corner && rnd() > 0.52) ctx.fillRect(x*cell, y*cell, cell, cell);
+    }
+    function eye(ex,ey){
+      ctx.fillStyle="#173F5F"; ctx.fillRect(ex*cell,ey*cell,7*cell,7*cell);
+      ctx.fillStyle="#ffffff"; ctx.fillRect((ex+1)*cell,(ey+1)*cell,5*cell,5*cell);
+      ctx.fillStyle="#FF6B4A"; ctx.fillRect((ex+2)*cell,(ey+2)*cell,3*cell,3*cell);
+    }
+    eye(0,0); eye(n-7,0); eye(0,n-7);
+  }
+
+  function renderSchedule(){
+    var list = $("schedList"); list.innerHTML = "";
+    DATA[state.cat].posts.forEach(function(p, i){
+      var li = document.createElement("li");
+      var posted = i < state.reposted;
+      li.innerHTML = '<span class="when"></span><span class="what"><b></b><small></small></span><span class="tag'+(posted?" posted":"")+'">'+(posted?"Terposting":"Terjadwal")+"</span>";
+      li.querySelector(".when").textContent = p[0];
+      li.querySelector(".what b").textContent = p[1];
+      li.querySelector(".what small").textContent = p[2];
+      list.appendChild(li);
+    });
+    $("repostCount").textContent = state.reposted + " dari 3 terposting";
+    $("btnRepost").disabled = state.reposted >= 3;
+    $("btnRepost").textContent = state.reposted >= 3 ? "✓ Semua Terposting" : "▶ Jalankan Reposting Terjadwal";
+  }
+
+  function resetDashboard(){
+    var d = DATA[state.cat];
+    state.fixed = false;
+    $("stTotal").textContent = fmtNum(1284);
+    $("stToday").textContent = "47";
+    $("stHour").textContent = d.hour;
+    $("stSource").textContent = d.source;
+    $("curTarget").textContent = d.oldTarget;
+    $("alertBox").classList.remove("show");
+    $("fixStatus").classList.remove("show");
+    $("btnSimDrop").disabled = false;
+    $("btnSimDrop").textContent = "Simulasikan Scan Menurun";
+  }
+
+  function selectCat(cat){
+    state.cat = cat; state.activated = false; state.reposted = 0;
+    document.querySelectorAll(".cat").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-cat") === cat);
+    });
+    $("agentBox").classList.remove("show");
+    $("campaignResult").classList.remove("show");
+    $("liveStatus").classList.remove("show");
+    $("btnActivate").disabled = false;
+    $("btnActivate").textContent = "✓ Oke, Aktifkan";
+    $("btnRun").disabled = false;
+    $("btnRun").textContent = "▶ Jalankan Agent";
+    resetDashboard();
+    renderSchedule();
+  }
+
+  document.querySelectorAll(".cat").forEach(function(b){
+    b.addEventListener("click", function(){ selectCat(b.getAttribute("data-cat")); });
+  });
+
+  $("btnRun").addEventListener("click", function(){
+    var d = DATA[state.cat];
+    $("btnRun").disabled = true;
+    $("btnRun").textContent = "Agent sedang bekerja…";
+    $("campaignResult").classList.remove("show");
+    $("liveStatus").classList.remove("show");
+    $("stepTarget").innerHTML = d.targetStep;
+    var box = $("agentBox"); box.classList.add("show");
+    var steps = box.querySelectorAll(".agent-step");
+    steps.forEach(function(s){ s.className = "agent-step"; s.querySelector(".dot").textContent = String(Number(s.getAttribute("data-step"))+1); });
+    var i = 0;
+    function next(){
+      if (i > 0){
+        steps[i-1].className = "agent-step done";
+        steps[i-1].querySelector(".dot").textContent = "✓";
+      }
+      if (i >= steps.length){
+        $("resTitle").textContent = "Campaign QR " + d.label + " siap";
+        $("resTarget").textContent = d.target;
+        $("resCaption").textContent = d.caption;
+        drawQR();
+        $("campaignResult").classList.add("show");
+        $("btnActivate").disabled = false;
+        $("btnActivate").textContent = "✓ Oke, Aktifkan";
+        $("btnRun").disabled = false;
+        $("btnRun").textContent = "↻ Jalankan Agent Lagi";
+        $("campaignResult").scrollIntoView({behavior:"smooth", block:"nearest"});
+        return;
+      }
+      steps[i].className = "agent-step doing";
+      i++;
+      setTimeout(next, 750);
+    }
+    next();
+  });
+
+  $("btnActivate").addEventListener("click", function(){
+    state.activated = true;
+    $("btnActivate").disabled = true;
+    $("btnActivate").textContent = "✓ Sudah Aktif";
+    $("liveStatus").classList.add("show");
+  });
+
+  $("btnSimDrop").addEventListener("click", function(){
+    var d = DATA[state.cat];
+    $("btnSimDrop").disabled = true;
+    $("stToday").textContent = "18";
+    $("alertText").textContent = "Scan hari ini turun jadi 18 (biasanya 47). Tujuan QR saat ini \"" + d.oldTarget + "\" — pelanggan yang scan tidak menemukan promo baru.";
+    $("alertProposal").textContent = d.proposal;
+    $("alertBox").classList.add("show");
+    $("fixStatus").classList.remove("show");
+  });
+
+  $("btnApproveFix").addEventListener("click", function(){
+    var d = DATA[state.cat];
+    state.fixed = true;
+    $("alertBox").classList.remove("show");
+    $("curTarget").textContent = d.newTarget;
+    $("stToday").textContent = "63";
+    $("stTotal").textContent = fmtNum(1284 + 63);
+    var fs = $("fixStatus");
+    fs.textContent = "🟢 Tujuan QR sudah diganti ke \"" + d.newTarget + "\" — QR tercetak tetap sama, scan hari ini naik jadi 63.";
+    fs.classList.add("show");
+    $("btnSimDrop").textContent = "✓ Sudah Dikoreksi Agent";
+  });
+
+  $("btnRejectFix").addEventListener("click", function(){
+    $("alertBox").classList.remove("show");
+    var fs = $("fixStatus");
+    fs.textContent = "Baik, tidak ada yang diubah. Agent akan mengingatkan lagi kalau scan masih menurun — keputusan tetap di tangan Anda.";
+    fs.classList.add("show");
+    $("btnSimDrop").disabled = false;
+  });
+
+  $("btnRepost").addEventListener("click", function(){
+    if (state.reposted >= 3) return;
+    $("btnRepost").disabled = true;
+    $("btnRepost").textContent = "Agent memposting…";
+    var timer = setInterval(function(){
+      state.reposted++;
+      renderSchedule();
+      if (state.reposted >= 3){
+        clearInterval(timer);
+      } else {
+        $("btnRepost").disabled = true;
+        $("btnRepost").textContent = "Agent memposting…";
+      }
+    }, 800);
+  });
+
+  $("btnClosing").addEventListener("click", function(){
+    var d = DATA[state.cat];
+    var b = d.buyers[state.buyerIdx % d.buyers.length];
+    state.buyerIdx++;
+    state.orders++;
+    state.omzet += b[2];
+    var empty = $("waEmpty");
+    if (empty) empty.remove();
+    var msg = document.createElement("div");
+    msg.className = "wa-msg";
+    msg.textContent = "🔔 Ada pesanan masuk dari scan QR!\n" +
+      "Pembeli: " + b[0] + "\n" +
+      "Pesanan: " + b[1] + "\n" +
+      "Nilai: " + fmtRp(b[2]) + "\n" +
+      "Sumber: scan QR (" + d.label + ")";
+    $("waWrap").appendChild(msg);
+    $("omzetTotal").textContent = fmtRp(state.omzet);
+    $("orderCount").textContent = state.orders + " pesanan dari scan QR pada simulasi ini.";
+    msg.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+
+  drawQR();
+  resetDashboard();
+  renderSchedule();
+})();
+</script>
+</body>
+</html>
